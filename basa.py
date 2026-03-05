@@ -3,8 +3,12 @@ import sqlite3
 connection = sqlite3.connect('my_database.db')
 cursor = connection.cursor()
 
-cursor.execute('SELECT MAX(age) FROM Users')
-max_age = cursor.fetchone()[0]
+cursor.execute('''
+    SELECT username, age
+    FROM Users
+    WHERE age = (SELECT MAX(age) FROM Users)''')
+oldest_users = cursor.fetchall()
 
-print('Максимальный возраст среди пользователей:', max_age)
+for user in oldest_users:
+    print(user)
 connection.close()
