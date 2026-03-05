@@ -2,7 +2,10 @@ import sqlite3
 
 connection = sqlite3.connect('my_database.db')
 cursor = connection.cursor()
-cursor.execute('DELETE FROM Users WHERE username = ?', ('newuser',))
+cursor.execute('SELECT * FROM Users')
+users = cursor.fetchall()
 
-connection.commit()
+for user in users:
+    print(user)
+
 connection.close()
