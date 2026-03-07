@@ -17,7 +17,6 @@ class LoginDialog(QDialog):
         
         layout = QVBoxLayout()
         
-        # Поля для ввода
         form_layout = QFormLayout()
         
         self.login_edit = QLineEdit()
@@ -30,8 +29,7 @@ class LoginDialog(QDialog):
         form_layout.addRow("Пароль:", self.password_edit)
         
         layout.addLayout(form_layout)
-        
-        # Кнопки
+
         buttons_layout = QHBoxLayout()
         
         self.ok_button = QPushButton("Войти")
